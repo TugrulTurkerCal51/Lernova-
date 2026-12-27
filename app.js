@@ -319,7 +319,11 @@ async function loadAllData() {
     const localDict = JSON.parse(localStorage.getItem("lernova_custom_dict") || "{}");
     dictionary = { ...dictionary, ...localDict };
   }
+
+  const autoDict = JSON.parse(localStorage.getItem("lernova_auto_dict") || "{}");
+  dictionary = { ...autoDict, ...dictionary };
 }
+
 
 async function loadPendingSubmissions() {
   if (isCloudMode && fb && isEditorLoggedIn) {
@@ -867,13 +871,46 @@ function updateCompletedButtonUI() {
   document.getElementById("mark-completed-label").textContent = isDone ? "Tamamlandı ✓ (Kaldır)" : "Okundu Olarak İşaretle";
 }
 
-function inspectWord(originalWord, cleanKey, element) {
+async function inspectWord(originalWord, cleanKey, element) {
+  if (!cleanKey) return;
+
   document.querySelectorAll(".word").forEach(w => w.classList.remove("selected"));
   element.classList.add("selected");
 
-  const info = dictionary[cleanKey] || { tr: "Sözlük verisi eklenecek", base: originalWord, type: "Kelime" };
-  const titleWord = info.base || originalWord;
+  let info = dictionary[cleanKey];
 
+  if (!info) {
+    element.setAttribute("data-tr", "Çevriliyor...");
+    renderWordDetailBox(originalWord, {
+      tr: "Çevriliyor...",
+      base: originalWord,
+      type: "Otomatik aranıyor"
+    }, false);
+
+    const translated = await fetchAutoTranslation(originalWord);
+
+    if (translated) {
+      info = { tr: translated, base: originalWord, type: "Otomatik Çeviri" };
+      dictionary[cleanKey] = info;
+
+      const autoDict = JSON.parse(localStorage.getItem("lernova_auto_dict") || "{}");
+      autoDict[cleanKey] = info;
+      localStorage.setItem("lernova_auto_dict", JSON.stringify(autoDict));
+    } else {
+      info = { tr: "Çeviri alınamadı", base: originalWord, type: "Sözlükte yok" };
+    }
+  }
+
+  element.setAttribute("data-tr", info.tr);
+
+  // Kullanıcı çeviri beklerken başka kelimeye tıklamadıysa sağ paneli güncelle
+  if (element.classList.contains("selected")) {
+    renderWordDetailBox(originalWord, info, info.tr !== "Çeviri alınamadı");
+  }
+}
+
+function renderWordDetailBox(originalWord, info, canSave = true) {
+  const titleWord = info.base || originalWord;
   const box = document.getElementById("word-detail");
   box.innerHTML = "";
 
@@ -882,6 +919,7 @@ function inspectWord(originalWord, cleanKey, element) {
   const title = document.createElement("div");
   title.className = "word-title";
   title.textContent = titleWord;
+
   const speakBtn = document.createElement("button");
   speakBtn.className = "mini-btn";
   speakBtn.textContent = "🔊";
@@ -896,13 +934,49 @@ function inspectWord(originalWord, cleanKey, element) {
   meta.className = "word-meta";
   meta.textContent = `Tür: ${info.type}`;
 
-  const saveBtn = document.createElement("button");
-  saveBtn.className = "btn-save";
-  saveBtn.textContent = "+ Kelime Defterime Ekle";
-  saveBtn.addEventListener("click", () => saveWord(titleWord, info.tr));
+  box.append(head, meaning, meta);
 
-  box.append(head, meaning, meta, saveBtn);
+  if (canSave) {
+    const saveBtn = document.createElement("button");
+    saveBtn.className = "btn-save";
+    saveBtn.textContent = "+ Kelime Defterime Ekle";
+    saveBtn.addEventListener("click", () => saveWord(titleWord, info.tr));
+    box.appendChild(saveBtn);
+  }
 }
+
+async function fetchAutoTranslation(word) {
+  // 1. Birincil servis (çekimli Almanca kelimelerde en temiz sonucu verir)
+  try {
+    const res = await fetch(
+      `https://translate.googleapis.com/translate_a/single?client=gtx&sl=de&tl=tr&dt=t&q=${encodeURIComponent(word)}`
+    );
+    if (res.ok) {
+      const data = await res.json();
+      const tr = data?.[0]?.map(part => part[0]).join("").trim();
+      if (tr) return tr;
+    }
+  } catch (err) {
+    console.warn("Birincil çeviri servisi yanıt vermedi, yedeğe geçiliyor:", err);
+  }
+
+  // 2. Yedek servis
+  try {
+    const res = await fetch(
+      `https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=de|tr`
+    );
+    if (res.ok) {
+      const data = await res.json();
+      const tr = data?.responseData?.translatedText?.trim();
+      if (tr && !tr.toUpperCase().includes("MYMEMORY WARNING")) return tr;
+    }
+  } catch (err) {
+    console.warn("Yedek çeviri servisi yanıt vermedi:", err);
+  }
+
+  return null;
+}
+
 
 // ================= SESLENDİRME & KELİME DEFTERİ =================
 function stopSpeech() {
