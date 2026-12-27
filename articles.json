@@ -1,0 +1,185 @@
+{
+  "dictionary": {
+    "in": { "tr": "içinde, -de/-da", "type": "Edat (Präposition)" },
+    "einer": { "tr": "bir", "type": "Artikel (Dativ)" },
+    "höhle": { "tr": "mağara, oyuk", "base": "die Höhle", "type": "İsim" },
+    "unter": { "tr": "altında", "type": "Edat" },
+    "der": { "tr": "o / -in", "type": "Artikel" },
+    "erde": { "tr": "toprak, yeryüzü", "base": "die Erde", "type": "İsim" },
+    "lebte": { "tr": "yaşıyordu", "base": "leben", "type": "Fiil (Präteritum)" },
+    "ein": { "tr": "bir", "type": "Artikel" },
+    "hobbit": { "tr": "Hobbit", "base": "der Hobbit", "type": "İsim" },
+    "er": { "tr": "o (erkek)", "type": "Zamir" },
+    "liebte": { "tr": "seviyordu", "base": "lieben", "type": "Fiil" },
+    "ruhe": { "tr": "huzur, sessizlik", "base": "die Ruhe", "type": "İsim" },
+    "und": { "tr": "ve", "type": "Bağlaç" },
+    "gutes": { "tr": "iyi, güzel", "base": "gut", "type": "Sıfat" },
+    "essen": { "tr": "yemek", "base": "das Essen", "type": "İsim" },
+    "eines": { "tr": "bir (-in)", "type": "Artikel" },
+    "tages": { "tr": "gün", "base": "der Tag", "type": "İsim (Genitiv)" },
+    "kam": { "tr": "geldi", "base": "kommen", "type": "Fiil (Präteritum)" },
+    "zauberer": { "tr": "büyücü", "base": "der Zauberer", "type": "İsim" },
+    "gandalf": { "tr": "Gandalf", "type": "Özel İsim" },
+    "an": { "tr": "-e, yanına", "type": "Edat" },
+    "seine": { "tr": "onun", "type": "İyelik Zamiri" },
+    "tür": { "tr": "kapı", "base": "die Tür", "type": "İsim" },
+    "deutschland": { "tr": "Almanya", "base": "das Deutschland", "type": "Özel İsim" },
+    "investiert": { "tr": "yatırım yapıyor", "base": "investieren", "type": "Fiil" },
+    "stark": { "tr": "güçlü şekilde", "type": "Zarf" },
+    "erneuerbare": { "tr": "yenilenebilir", "base": "erneuerbar", "type": "Sıfat" },
+    "energien": { "tr": "enerjiler", "base": "die Energie", "type": "İsim (Çoğul)" },
+    "viele": { "tr": "birçok", "type": "Sıfat" },
+    "städte": { "tr": "şehirler", "base": "die Stadt", "type": "İsim (Çoğul)" },
+    "bauen": { "tr": "inşa ediyor", "base": "bauen", "type": "Fiil" },
+    "neue": { "tr": "yeni", "type": "Sıfat" },
+    "radwege": { "tr": "bisiklet yolları", "base": "der Radweg", "type": "İsim (Çoğul)" },
+    "menschen": { "tr": "insanlar", "base": "der Mensch", "type": "İsim (Çoğul)" },
+    "nutzen": { "tr": "kullanıyor", "base": "nutzen", "type": "Fiil" },
+    "öfter": { "tr": "daha sık", "base": "oft", "type": "Zarf" },
+    "den": { "tr": "o (-i hali)", "type": "Artikel (Akkusativ)" },
+    "zug": { "tr": "tren", "base": "der Zug", "type": "İsim" },
+    "künstliche": { "tr": "yapay", "base": "künstlich", "type": "Sıfat" },
+    "intelligenz": { "tr": "zeka", "base": "die Intelligenz", "type": "İsim" },
+    "verändert": { "tr": "değiştiriyor", "base": "verändern", "type": "Fiil" },
+    "unseren": { "tr": "bizim", "type": "İyelik Zamiri" },
+    "alltag": { "tr": "günlük hayat", "base": "der Alltag", "type": "İsim" },
+    "fußball": { "tr": "futbol", "base": "der Fußball", "type": "İsim" },
+    "ist": { "tr": "-dir / olur", "base": "sein", "type": "Fiil" },
+    "beliebteste": { "tr": "en popüler", "base": "beliebt", "type": "Sıfat" },
+    "sportart": { "tr": "spor dalı", "base": "die Sportart", "type": "İsim" }
+  },
+  "articles": [
+    {
+      "id": 1,
+      "episodeCode": "EPISODE 261227 / 27 ARA 2026",
+      "category": "kitap",
+      "typeLabel": "Kitap & Hikaye",
+      "sourceType": "Açık Kaynak",
+      "author": "Lernova Ekibi",
+      "level": "B1",
+      "readTime": "3 dk okuma",
+      "imageUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
+      "imageCredit": "Unsplash",
+      "bannerColor": "linear-gradient(135deg, #1b4332, #2d6a4f)",
+      "title": "Der Hobbit: Ein unerwarteter Besuch",
+      "subtitle": "Shire'daki huzurlu bir Hobbit oyuğuna gelen beklenmedik büyücü.",
+      "keyWords": ["höhle", "ruhe", "zauberer"],
+      "sentences": [
+        { "de": "In einer Höhle unter der Erde lebte ein Hobbit.", "tr": "Toprağın altında bir oyukta bir Hobbit yaşardı." },
+        { "de": "Er liebte Ruhe und gutes Essen.", "tr": "O, huzuru ve güzel yemekleri severdi." },
+        { "de": "Eines Tages kam der Zauberer Gandalf an seine Tür.", "tr": "Bir gün büyücü Gandalf onun kapısına geldi." }
+      ],
+      "vocabList": [
+        { "de": "die Höhle", "tr": "mağara, oyuk" },
+        { "de": "die Ruhe", "tr": "huzur, sessizlik" },
+        { "de": "der Zauberer", "tr": "büyücü" }
+      ],
+      "quiz": [
+        {
+          "question": "1. Wo lebte der Hobbit?",
+          "options": ["In einem großen Schloss", "In einer Höhle unter der Erde", "In einer modernen Stadt"],
+          "answer": 1
+        },
+        {
+          "question": "2. Wer kam eines Tages an seine Tür?",
+          "options": ["Der Zauberer Gandalf", "Ein König", "Sein Nachbar"],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "episodeCode": "EPISODE 261220 / 20 ARA 2026",
+      "category": "bilim",
+      "typeLabel": "Bilim & Çevre",
+      "sourceType": "Yapay Zekâ Destekli",
+      "author": "Lernova Ekibi",
+      "level": "A2",
+      "readTime": "4 dk okuma",
+      "imageUrl": "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80",
+      "imageCredit": "Unsplash",
+      "bannerColor": "linear-gradient(135deg, #005f73, #0a9396)",
+      "title": "Grüne Zukunft in Europa",
+      "subtitle": "Avrupa şehirlerinde yenilenebilir enerji ve modern ulaşım adımları.",
+      "keyWords": ["erneuerbare", "radwege", "zug"],
+      "sentences": [
+        { "de": "Deutschland investiert stark in erneuerbare Energien.", "tr": "Almanya yenilenebilir enerjilere güçlü şekilde yatırım yapıyor." },
+        { "de": "Viele Städte bauen neue Radwege.", "tr": "Birçok şehir yeni bisiklet yolları inşa ediyor." },
+        { "de": "Menschen nutzen öfter den Zug.", "tr": "İnsanlar treni daha sık kullanıyor." }
+      ],
+      "vocabList": [
+        { "de": "erneuerbar", "tr": "yenilenebilir" },
+        { "de": "der Radweg", "tr": "bisiklet yolu" },
+        { "de": "der Zug", "tr": "tren" }
+      ],
+      "quiz": [
+        {
+          "question": "1. Was bauen viele Städte?",
+          "options": ["Neue Flughäfen", "Neue Radwege", "Große Fabriken"],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "episodeCode": "EPISODE 261215 / 15 ARA 2026",
+      "category": "bilim",
+      "typeLabel": "Bilim & Teknoloji",
+      "sourceType": "Özgün Metin",
+      "author": "Lernova Ekibi",
+      "level": "B1",
+      "readTime": "3 dk okuma",
+      "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80",
+      "imageCredit": "Unsplash",
+      "bannerColor": "linear-gradient(135deg, #3c096c, #5a189a)",
+      "title": "Künstliche Intelligenz im Alltag",
+      "subtitle": "Yapay zeka günlük hayatımızı ve çalışma biçimimizi nasıl değiştiriyor?",
+      "keyWords": ["künstliche", "intelligenz", "alltag"],
+      "sentences": [
+        { "de": "Künstliche Intelligenz verändert unseren Alltag.", "tr": "Yapay zeka günlük hayatımızı değiştiriyor." }
+      ],
+      "vocabList": [
+        { "de": "die Künstliche Intelligenz", "tr": "yapay zeka" },
+        { "de": "der Alltag", "tr": "günlük hayat" },
+        { "de": "verändern", "tr": "değiştirmek" }
+      ],
+      "quiz": [
+        {
+          "question": "1. Was verändert unseren Alltag?",
+          "options": ["Künstliche Intelligenz", "Alte Bücher", "Das Wetter"],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "episodeCode": "EPISODE 261210 / 10 ARA 2026",
+      "category": "spor",
+      "typeLabel": "Spor",
+      "sourceType": "Özgün Metin",
+      "author": "Lernova Ekibi",
+      "level": "A1",
+      "readTime": "2 dk okuma",
+      "imageUrl": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80",
+      "imageCredit": "Unsplash",
+      "bannerColor": "linear-gradient(135deg, #9a3412, #c2410c)",
+      "title": "Fußball in Deutschland",
+      "subtitle": "Almanya'da spor kültürü ve futbolun günlük yaşamdaki yeri.",
+      "keyWords": ["fußball", "sportart"],
+      "sentences": [
+        { "de": "Fußball ist die beliebteste Sportart in Deutschland.", "tr": "Futbol Almanya'daki en popüler spor dalıdır." }
+      ],
+      "vocabList": [
+        { "de": "der Fußball", "tr": "futbol" },
+        { "de": "die Sportart", "tr": "spor dalı" }
+      ],
+      "quiz": [
+        {
+          "question": "1. Was ist die beliebteste Sportart in Deutschland?",
+          "options": ["Tennis", "Fußball", "Basketball"],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}
